@@ -1,5 +1,4 @@
 # aluno_service.py: guarda e entrega os dados dos alunos (em memória)
-from turtle import done
 
 lista_aluno = [
     {"id": 1, "nome": "Ana Souza", "telefone": "(86) 99999-0001", "cidade": "Teresina"},
@@ -12,7 +11,7 @@ lista_aluno = [
     },
 ]
 
-id_base = 4
+id_base = 3
 
 
 def listar():
@@ -27,6 +26,23 @@ def cadastrar(nome, telefone, cidade):
 
     aluno = {"id": novo_id, "nome": nome, "telefone": telefone, "cidade": cidade}
     lista_aluno.append(aluno)
+    return aluno
+
+
+def buscar(id_aluno):
+    for aluno in lista_aluno:
+        if aluno["id"] == id_aluno:
+            return aluno
+    return None
+
+
+def editar(id_aluno, nome, telefone, cidade):
+    aluno = buscar(id_aluno)
+
+    if aluno is not None:
+        aluno["nome"] = nome
+        aluno["telefone"] = telefone
+        aluno["cidade"] = cidade
     return aluno
 
 

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Professores</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style/index.css') }}"
+        />
+    </head>
+    <body>
+        <div class="card">
+            <h1>Professores</h1>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Titulação</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for professor in professores %}
+                    <tr>
+                        <td>{{ professor.id }}</td>
+                        <td>{{ professor.nome }}</td>
+                        <td>{{ professor.email }}</td>
+                        <td>{{ professor.titulacao }}</td>
+                        <td>
+                            <a href="/professor/{{ professor.id }}/editar" class="link"
+                                >Editar</a
+                            >
+                            <form
+                                action="/professor/{{ professor.id }}/remover"
+                                method="post"
+                                style="display: inline"
+                                onsubmit="return confirm('Confirma a remoção?')"
+                            >
+                                <button type="submit" class="link">
+                                    Remover
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5">Nenhum professor cadastrado.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <p>Total: {{ professores|length }} professor(es)</p>
+
+            <a href="/professor/novo" class="link">Novo professor</a>
+            <a href="/" class="link">Voltar ao início</a>
+        </div>
+    </body>
+</html>

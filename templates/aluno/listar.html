@@ -19,6 +19,7 @@
                         <th>Nome</th>
                         <th>Telefone</th>
                         <th>Cidade</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
 
@@ -29,10 +30,25 @@
                         <td>{{ aluno.nome }}</td>
                         <td>{{ aluno.telefone }}</td>
                         <td>{{ aluno.cidade }}</td>
+                        <td>
+                            <a href="/aluno/{{ aluno.id }}/editar" class="link"
+                                >Editar</a
+                            >
+                            <form
+                                action="/aluno/{{ aluno.id }}/remover"
+                                method="post"
+                                style="display: inline"
+                                onsubmit="return confirm('Confirma a remoção?')"
+                            >
+                                <button type="submit" class="link">
+                                    Remover
+                                </button>
+                            </form>
+                        </td>
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4">Nenhum aluno cadastrado.</td>
+                        <td colspan="5">Nenhum aluno cadastrado.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
